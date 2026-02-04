@@ -1,3 +1,5 @@
+
+// recursion && binary search
 function factorial(n){
     if(n===0 ||n===1)return 1
     
@@ -44,7 +46,7 @@ function linear(a,v){
     }
     return 'not found'
 }
-
+//recursion
 function recursiveLinear(a,v,i=0){
     if(i>a.length-1)return -1
     if(a[i]===v) return i
