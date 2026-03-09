@@ -218,4 +218,208 @@ class hashtable{
 
  
  hash.disp()
+
+
+
+
+ class stack{
+    constructor(s){
+        this.arr = new Array(s)
+        this.top =-1 //for showing as no value or position in  array 
+        this.size = s
+        
+    }
+    //lifo 1(top)<-2,3,4,5(last)<-entry/addin
+    
+    push(v){
+        if(this.top === this.size-1){
+            console.log(`Stack overflow resizing from ${this.size}=>${this.size *2}`)
+            this.resize()
+        }
+        this.top++ // moving pointer eg.-1 => 0 
+        this.arr[this.top] = v
+    }
+    pop(){
+        if(this.top<=-1){
+            console.log(`Stack underflow-undefined`)
+            return null 
+        }
+        const r = this.arr[this.top]
+        this.arr[this.top] = undefined
+        this.top--
+        return r
+    }
+    peek(){
+        if(this.top<=-1)return null
+        return this.arr[this.top]
+    }
+    get(){
+        for (let i=0;i<=this.top;i++){ 
+            console.log(this.arr[i])
+        }
+        // for (let i=0;i<this.size;i++){
+        //     if(this.arr[i]===undefined)return
+        //     console.log(this.arr[i])
+        // }
+        return
+    }
+    
+    resize(s){
+        const oldArr = this.arr
+        let oldsize = this.size
+        this.arr = new Array(oldsize*2)
+        this.size = this.size*2
+        
+        for(let i=0;i<= this.top ;i++){
+            this.arr[i] = oldArr[i]
+        }
+    }
+}
+
+const myarr = new stack(5)
+myarr.push(1)
+myarr.push(2)
+myarr.push(3)
+myarr.push(4)
+myarr.push(5)
+myarr.push(6)
+myarr.get()
+myarr.pop()
+myarr.pop()
+myarr.pop()
+myarr.get()
+
+
+// anagram checker
+function anag(s,t){
+    if(s.length !== t.length)return false
+    let chr ={}
+    for(let c of s){
+        if(!chr[c]){
+            chr[c]=1
+        }else{
+            chr[c]=chr[c]+1
+        }
+    }
+    
+    for(let c of t){
+        if(!chr[c])return [false,c]
+        chr[c]--
+    }
+    
+    return chr
+}
+console.log(anag('caat','taacc'));
+
+
+// ================> midpop problem
+class node{
+    constructor(v){
+        this.val =v 
+        this.next= null
+    }
+}
+class queue{
+    constructor(v){
+        const que =new node(v)
+        this.first =que 
+        this.last= que
+        this.length=1
+    }
+    push(v){
+        const que =new node(v)
+        if(this.length===0){
+            this.first =que 
+            this.last= que
+        }else{
+            this.last.next =que
+            this.last = que
+        }
+        this.length++
+        return this
+        
+    }
+    
+    pop(){
+        if(this.length===0)return undefined
+        let temp =this.first
+        this.first =this.first.next
+        temp.next =null
+        this.length--
+        return temp
+    }
+    
+    get(){
+        if(this.length===0)return undefined
+        
+        let list={},i=1,temp=this.first
+        
+        while(temp){
+            list[`q${i}|`]=temp.val
+            i++
+            temp=temp.next
+        }
+        
+        return list
+    }
+    
+    midpop(){
+        if(this.length===0)return undefined
+        if(this.length===1){
+            let temp=this.first
+            temp.next=null
+            this.first=null
+            this.last=null
+            this.length=0
+            return temp
+        }
+        //using fast slow method to pop out middle element
+        //s=1,f=1 -> s=21,f=3(f.next.next),
+        let temp=this.first, s=temp,f=temp
+        let prev=null
+        //123456
+        while(f.next && f.next.next){
+            prev=s
+            s=s.next
+            f=f.next.next
+        }
+        if(s===this.first){
+            return s
+        }
+        if(prev){
+            let t=s
+            prev.next = s.next
+            t.next=null
+            this.length--
+            return t
+        }
+        
+    }
+}
+
+const q = new queue(1)
+q.push(2)
+q.push(3)
+q.push(4)
+q.push(5)
+q.push(6)
+q.push(7) 
+console.log(q.get())
+console.log(q.midpop())
+console.log(q.get())
+
+
+// count occurence or frequency of each character
+function count(s){
+    let chr={}
+    for(let c of s){
+        if(!chr[c]){
+            chr[c] =1
+        }else{
+            chr[c]+=1 
+        }
+    }
+    return chr
+}
+console.log(count('mississipi'))
  

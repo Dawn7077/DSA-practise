@@ -251,6 +251,23 @@ table.display()
          }
          
      }
+
+     sumof(){
+         let sum=0
+         for(let bucket of this.tableArr){
+             if(bucket){
+                 for (let [key,val] of bucket){
+                     if(typeof(val)==='number'){
+                         sum+=val
+                     }
+                 }
+             }
+         }
+         console.log(sum)
+         return sum
+     }
+     
+     
      
  }
  
